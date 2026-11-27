@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Other env files (keep the example template)
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Editor and local tool settings
+.vscode/
+.claude/settings.local.json

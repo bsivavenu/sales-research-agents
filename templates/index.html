@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SalesIntel AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="brand">SalesIntel <span>AI</span></div>
+        <a href="/docs">API documentation ↗</a>
+    </header>
+
+    <main>
+        <!-- Title -->
+        <section class="intro">
+            <p class="eyebrow">SALES INTELLIGENCE / RESEARCH WORKSPACE</p>
+            <h1>Know your next customer.</h1>
+            <p>Research companies, find decision-makers and build sales briefs backed by evidence.</p>
+        </section>
+
+        <!-- Search form -->
+        <section class="panel">
+            <div id="mode" role="status" class="notice">Checking the server…</div>
+            <form id="research-form">
+                <label for="product">What do you sell? (optional)</label>
+                <input id="product" class="wide" maxlength="300"
+                       placeholder="e.g. Security software for online stores" autocomplete="off">
+                <label for="company">Company name</label>
+                <div class="search">
+                    <input id="company" required minlength="2" maxlength="100"
+                           placeholder="e.g. Notion" autocomplete="off">
+                    <button id="submit" type="submit" disabled>Research company →</button>
+                </div>
+            </form>
+            <p id="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- The four workers -->
+        <section class="agents" aria-label="Research stages">
+            <div data-agent="web">
+                <small>01 / DISCOVER</small>
+                <strong>Web research</strong>
+                <span>Waiting</span>
+            </div>
+            <div data-agent="company">
+                <small>02 / UNDERSTAND</small>
+                <strong>Company research</strong>
+                <span>Waiting</span>
+            </div>
+            <div data-agent="people">
+                <small>03 / IDENTIFY</small>
+                <strong>People research</strong>
+                <span>Waiting</span>
+            </div>
+            <div data-agent="writer">
+                <small>04 / SUMMARISE</small>
+                <strong>Report writer</strong>
+                <span>Waiting</span>
+            </div>
+        </section>
+
+        <!-- Results, hidden until a research finishes -->
+        <section id="results" hidden>
+            <div class="panel">
+                <div class="result-head">
+                    <div>
+                        <p class="eyebrow">RESEARCH BRIEF</p>
+                        <h2 id="result-title"></h2>
+                        <p id="date"></p>
+                        <p id="cost"></p>
+                    </div>
+                    <button id="download" type="button" class="secondary">Download report ↓</button>
+                </div>
+                <div id="warnings"></div>
+                <article id="report"></article>
+            </div>
+
+            <section id="pitch-panel" class="panel" hidden>
+                <h2>Sales pitch</h2>
+                <p class="notice">Written by AI. Check every line before you send anything.</p>
+                <article id="pitch"></article>
+            </section>
+
+            <section class="panel">
+                <h2>Key people</h2>
+                <div id="contacts" class="table-wrap"></div>
+            </section>
+
+            <section class="panel">
+                <h2>Evidence &amp; sources</h2>
+                <div id="evidence"></div>
+            </section>
+
+            <details class="panel">
+                <summary>Treg call log</summary>
+                <pre id="calls"></pre>
+            </details>
+        </section>
+
+        <footer>Powered by Treg · LangGraph · FastAPI</footer>
+    </main>
+</body>
+</html>
